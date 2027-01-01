@@ -4,6 +4,7 @@ import {
   getMyInvitations as getMyInvitationsService,
   acceptWorkspaceInvitation as acceptInvitationService,
   rejectWorkspaceInvitation as rejectInvitationService,
+  getWorkspaceInvitationHistory as getInvitationHistoryService,
 } from "../services/invitation.service.js";
 
 // CREATE INVITATION
@@ -91,6 +92,23 @@ export async function rejectWorkspaceInvitation(req, res, next) {
       success: true,
       message: "Invitation rejected successfully.",
       data: { invitation },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+// GET WORKSPACE INVITATION HISTORY
+export async function getWorkspaceInvitationHistory(req, res, next) {
+  try {
+    const invitations = await getInvitationHistoryService(
+      req.user.id,
+      req.params.workspaceId,
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Workspace invitation history fetched successfully.",
+      data: { invitations },
     });
   } catch (error) {
     next(error);

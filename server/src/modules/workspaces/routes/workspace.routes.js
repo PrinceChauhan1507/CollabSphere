@@ -12,6 +12,7 @@ import {
 import {
   createWorkspaceInvitation,
   getWorkspaceInvitations,
+  getWorkspaceInvitationHistory,
   getMyInvitations,
   acceptWorkspaceInvitation,
   rejectWorkspaceInvitation,
@@ -56,6 +57,12 @@ router.post(
 );
 
 router.get("/:workspaceId/invitations", authenticate, getWorkspaceInvitations);
+
+router.get(
+  "/:workspaceId/invitations/history",
+  authenticate,
+  getWorkspaceInvitationHistory,
+);
 
 // TEAM MANAGEMENT
 router.get("/:workspaceId/members", authenticate, getWorkspaceMembers);

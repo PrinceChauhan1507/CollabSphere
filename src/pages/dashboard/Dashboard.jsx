@@ -15,6 +15,7 @@ import {
 import CreateWorkspaceModal from "../../components/workspaces/CreateWorkspaceModal";
 import CreateProjectModal from "../../components/layout/CreateProjectModal";
 import api from "../../lib/axios";
+import { useWorkspace } from "../../context/WorkspaceContext";
 
 import {
   getWorkspaceProjects,
@@ -45,7 +46,7 @@ function Dashboard() {
 
   const [isWorkspaceModalOpen, setIsWorkspaceModalOpen] = useState(false);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
-  const [selectedWorkspaceId, setSelectedWorkspaceId] = useState("");
+  const { selectedWorkspaceId, selectWorkspace } = useWorkspace();
   const [restoreTarget, setRestoreTarget] = useState(null);
   const [showArchived, setShowArchived] = useState(false);
 
@@ -198,7 +199,7 @@ function Dashboard() {
 
               <select
                 value={workspaceId || ""}
-                onChange={(event) => setSelectedWorkspaceId(event.target.value)}
+                onChange={(event) => selectWorkspace(event.target.value)}
                 className="max-w-[260px] appearance-none bg-transparent pr-7 text-lg font-semibold tracking-tight outline-none"
                 disabled={!workspaces.length}
               >

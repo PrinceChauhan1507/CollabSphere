@@ -11,6 +11,7 @@ import ProjectDetails from "./pages/ProjectDetails";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 import PublicRoute from "./routes/PublicRoute";
+import Team from "./pages/Team";
 
 function ComingSoon({ title }) {
   return (
@@ -73,7 +74,7 @@ function App() {
 
         <Route path="/calendar" element={<ComingSoon title="Calendar" />} />
 
-        <Route path="/team" element={<ComingSoon title="Team Members" />} />
+        <Route path="/team" element={<Team />} />
       </Route>
 
       {/* Fallback route */}

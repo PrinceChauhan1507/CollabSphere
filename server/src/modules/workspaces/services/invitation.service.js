@@ -358,3 +358,50 @@ export async function rejectWorkspaceInvitation(userId, invitationId, token) {
     },
   });
 }
+
+// GET WORKSPACE INVITATION HISTORY
+export async function getWorkspaceInvitationHistory(userId, workspaceId) {
+  const requester = await prisma.workspaceMember.findUnique({
+    where: {
+      userId_workspaceId: {
+        userId,
+        workspaceId,
+      },
+    },
+    select: { role: true },
+  });
+
+  if (!requester) {
+    throw createError("You do not have access to this workspace.", 403);
+  }
+
+  if (!["OWNER", "ADMIN"].includes(requester.role)) {
+    throw createError(
+      "You do not have permission to view invitation history.",
+      403,
+    );
+  }
+
+  return prisma.invitation.findMany({
+    where: { workspaceId },
+    select: {
+      id: true,
+      invitedEmail: true,
+      role: true,
+      status: true,
+      expiresAt: true,
+      respondedAt: true,
+      createdAt: true,
+      invitedBy: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+        },
+      },
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+}
